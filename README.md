@@ -49,7 +49,7 @@ python3 -m http.server 8000
 
 ### Media
 
-All media the hub page uses is bundled in this repo. Most of the repo's size is the promo reel. The games themselves are not included. They're hosted separately at their own domains (linked above) and have their own repos.
+All media the hub page uses is bundled in this repo, except the promo reel, which streams from howthebayworks.com. The games themselves aren't included either. They're hosted at their own domains (linked above) and have their own repos.
 
 ### Voting
 
