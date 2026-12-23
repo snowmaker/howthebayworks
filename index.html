@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the Bay Works</title>
+<meta name="description" content="Six real Bay Area jobs you can try in your browser. Move the Golden Gate's concrete wall, unload a ship in Oakland, pass Muni's grip exam.">
+<meta property="og:title" content="How the Bay Works">
+<meta property="og:description" content="Six real Bay Area jobs. Someone does every one of them, every day. Your turn.">
+<meta property="og:image" content="https://howthebayworks.com/img/og.jpg">
+<meta property="og:url" content="https://howthebayworks.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="How the Bay Works">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:title" content="How the Bay Works">
+<meta name="twitter:description" content="Six real Bay Area jobs. Someone does every one of them, every day. Your turn.">
+<meta name="twitter:image" content="https://howthebayworks.com/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8a50342f">
+</head>
+<body>
+<header class="top">
+  <div class="masthead">
+    <div class="kicker">A series of six games · San Francisco Bay Area</div>
+    <h1>How the Bay Works</h1>
+    <p class="dek">Someone moves the wall on the Golden Gate Bridge before the morning commute. Someone unloads the ship your couch came on. Someone digs up Market Street without hitting the gas main. These are six real Bay Area jobs. Now you can try them.</p>
+  </div>
+  <div class="reel">
+    <video id="reel" muted playsinline loop preload="metadata" poster="img/reel-poster.jpg"></video>
+    <div class="reel-ph" id="reelPh"><span>Promo reel goes here</span></div>
+    <button class="sound" id="reelSound" type="button" aria-label="Turn sound on">Sound on ♪</button>
+  </div>
+</header>
+
+<section class="jobs" id="jobs">
+  <h2>The jobs</h2>
+  <p class="sub">Six real jobs, simplified (mostly in your favor). Tap "How the real job works" to see what the actual one looks like.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="mapsec" id="map-section">
+  <h2>Where they happen</h2>
+  <div class="mapwrap">
+    <svg id="map" viewBox="0 0 1000 765" aria-label="Map of San Francisco Bay showing where each job happens"></svg>
+    <aside id="pop" class="pop" hidden></aside>
+  </div>
+  <p class="maplegend"><span class="dot"></span> Playable now &nbsp; <span class="dot ghost"></span> Next job? <a href="#vote">Vote below</a></p>
+</section>
+
+<section class="vote" id="vote">
+  <h2>Which job is next?</h2>
+  <p class="sub">We're building more. Pick the one you'd most like to try.</p>
+  <div id="voteList" class="votelist"></div>
+  <p id="voteNote" class="note"></p>
+  <form id="writein" class="writein" autocomplete="off">
+    <label for="wiText">Or propose your own. What Bay Area job would you want to try?</label>
+    <div class="wirow">
+      <input id="wiText" name="job" maxlength="120" required placeholder="e.g. BART train operator, Alcatraz ferry deckhand, sourdough baker at Boudin">
+      <button class="btn small" type="submit">Suggest it</button>
+    </div>
+    <p id="wiNote" class="note"></p>
+  </form>
+</section>
+
+<footer>
+  <p>Made by <a href="https://x.com/snowmaker">Jared Friedman</a> with Astra. Every game is also on <a href="https://astra-games.ycombinator.com/">astra-games.ycombinator.com</a>, along with the prompts that built it.</p>
+  <p class="fine">All of these are real jobs at real places. Not affiliated with or endorsed by the Golden Gate Bridge District, the Port of Oakland, Recology, SFMTA, the San Francisco Bar Pilots, or anyone who knows what they're doing. Please don't try any of this on the actual bridge.</p>
+</footer>
+<script src="data.js?v=8a50342f"></script>
+<script src="land.js?v=8a50342f"></script>
+<script src="app.js?v=8a50342f"></script>
+</body>
+</html>
