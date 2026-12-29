@@ -107,10 +107,17 @@ function renderVotes(){
   VL.querySelectorAll('.vopt').forEach(b => b.onclick = () => vote(b.dataset.id));
 }
 async function load(){ if (!D.voteApi) return; try { const r = await fetch(D.voteApi); if (r.ok) counts = (await r.json()).counts; } catch(e){} }
+let voting = false;
 async function vote(id){
+  if (voting) return;
   if (localStorage.getItem(KEY)) { note.textContent = 'You already voted. One job per person.'; return; }
+  if (D.voteApi) {
+    let ok = false; voting = true;
+    try { const r = await fetch(D.voteApi, {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({id})}); ok = r.ok; if (ok) counts = (await r.json()).counts; } catch(e){}
+    voting = false;
+    if (!ok) { note.textContent = "Couldn't send that just now. Try again in a minute?"; return; }
+  }
   localStorage.setItem(KEY, id);
-  if (D.voteApi) { try { const r = await fetch(D.voteApi, {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({id})}); if (r.ok) counts = (await r.json()).counts; } catch(e){} }
   note.textContent = "Noted. We'll build the winner.";
   renderVotes();
 }
